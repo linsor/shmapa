@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dyr105gmypqxu"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="Script" uid="uid://jt3jnkxucdvh" path="res://scenes/main/main.gd" id="2_main"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+distance = 93.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+distance = -597.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_top"]
+normal = Vector2(0, 1)
+distance = 307.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bottom"]
+distance = -978.0
+
+[node name="Main" type="Node2D" unique_id=1770854673]
+script = ExtResource("2_main")
+
+[node name="Background" type="Parallax2D" parent="." unique_id=103891988]
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(-300, 0)
+
+[node name="Sky" type="ColorRect" parent="Background" unique_id=1960998867]
+offset_right = 1920.0
+offset_bottom = 199.0
+mouse_filter = 2
+color = Color(0.53, 0.72, 0.88, 1)
+
+[node name="Road" type="ColorRect" parent="Background" unique_id=1150288419]
+offset_left = 1.0
+offset_top = 200.0
+offset_right = 1921.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.24, 0.26, 0.29, 1)
+
+[node name="FarCurb" type="ColorRect" parent="Background" unique_id=1416544358]
+offset_top = 251.0
+offset_right = 1920.0
+offset_bottom = 259.0
+mouse_filter = 2
+color = Color(0.78, 0.74, 0.58, 1)
+
+[node name="NearCurb" type="ColorRect" parent="Background" unique_id=454369084]
+offset_top = 984.0
+offset_right = 1920.0
+offset_bottom = 992.0
+mouse_filter = 2
+color = Color(0.78, 0.74, 0.58, 1)
+
+[node name="PlayableBounds" type="StaticBody2D" parent="." unique_id=2090154159]
+editor_description = "Держит точку ног игрока внутри x: 120..570 и y: 570..975. Границы сдвинуты на габариты хитбокса ног (27 px по X, 17 px вверх, 3 px вниз)."
+collision_mask = 0
+
+[node name="LeftBound" type="CollisionShape2D" parent="PlayableBounds" unique_id=1796097991]
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="RightBound" type="CollisionShape2D" parent="PlayableBounds" unique_id=1441262152]
+shape = SubResource("WorldBoundaryShape2D_right")
+
+[node name="TopBound" type="CollisionShape2D" parent="PlayableBounds" unique_id=1494248608]
+position = Vector2(0, -2)
+shape = SubResource("WorldBoundaryShape2D_top")
+
+[node name="BottomBound" type="CollisionShape2D" parent="PlayableBounds" unique_id=1906326044]
+shape = SubResource("WorldBoundaryShape2D_bottom")
+
+[node name="Entities" type="Node2D" parent="." unique_id=1744019416]
+y_sort_enabled = true
+
+[node name="Player" parent="Entities" unique_id=865425511 instance=ExtResource("1_player")]
+position = Vector2(300, 750)
