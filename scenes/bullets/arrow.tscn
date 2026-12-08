@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bd4fweo07hyom"]
+
+[ext_resource type="Script" uid="uid://pri3n1sthq66" path="res://scenes/bullets/arrow.gd" id="1_w3uwi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gt8dt"]
+size = Vector2(58, 10.5)
+
+[node name="Arrow" type="Area2D" unique_id=963933143]
+collision_layer = 128
+collision_mask = 4
+script = ExtResource("1_w3uwi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1554142560]
+position = Vector2(27, 3.75)
+shape = SubResource("RectangleShape2D_gt8dt")
+debug_color = Color(0.45882353, 0.019607844, 0, 1)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1934779955]
+position = Vector2(90, -3)
+rect = Rect2(-77, 1, 38.700005, 4)
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=142325464]
+position = Vector2(-0.17777777, 2.3333335)
+scale = Vector2(1.0444443, 3.333333)
+polygon = PackedVector2Array(4, -1, 49, 0, 4, 2)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

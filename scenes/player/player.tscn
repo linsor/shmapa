@@ -1,31 +1,32 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://d276sinubb1pa"]
 
-[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://brjjeg8kk2lqo" path="res://scenes/player/player.gd" id="1_player"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
-size = Vector2(54, 20)
+size = Vector2(119, 169)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=1714315564]
 collision_layer = 2
-collision_mask = 1
 motion_mode = 1
 script = ExtResource("1_player")
 
-[node name="Shadow" type="Polygon2D" parent="."]
+[node name="Shadow" type="Polygon2D" parent="." unique_id=1391808623]
+position = Vector2(41.000004, 110.5)
+scale = Vector2(2.2333333, 1.40625)
 color = Color(0, 0, 0, 0.55)
 polygon = PackedVector2Array(30, 0, 27.72, 6.13, 21.21, 11.31, 11.48, 14.78, 0, 16, -11.48, 14.78, -21.21, 11.31, -27.72, 6.13, -30, 0, -27.72, -6.13, -21.21, -11.31, -11.48, -14.78, 0, -16, 11.48, -14.78, 21.21, -11.31, 27.72, -6.13)
 
-[node name="Visual" type="ColorRect" parent="."]
+[node name="Visual" type="ColorRect" parent="." unique_id=400325782]
 offset_left = -20.0
 offset_top = -120.0
 offset_right = 40.0
-offset_bottom = 0.0
+scale = Vector2(2, 2)
 mouse_filter = 2
 color = Color(0.15, 0.45, 0.78, 1)
 
-[node name="BowPoint" type="Marker2D" parent="."]
-position = Vector2(25, -45)
+[node name="BowPoint" type="Marker2D" parent="." unique_id=1333219554]
+position = Vector2(116, -21)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -7)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=420854217]
+position = Vector2(39, 34)
 shape = SubResource("RectangleShape2D_feet")
